@@ -1,0 +1,28 @@
+# Aetheryte — configuration Apache (hébergement mutualisé OVH)
+
+Options -Indexes
+DirectoryIndex index.html
+
+# HTTPS obligatoire
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Types MIME
+AddType application/json .json
+AddType application/zip .zip
+AddDefaultCharset utf-8
+
+<IfModule mod_headers.c>
+    # Dalamud et les outils tiers lisent repo.json : on autorise toutes les origines
+    <FilesMatch "\.(json|zip|png)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+    # Les manifestes et les zips changent à chaque mise à jour : pas de cache long
+    <FilesMatch "\.(json|zip)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|png|svg)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+</IfModule>

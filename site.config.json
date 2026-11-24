@@ -1,0 +1,8 @@
+{
+  "siteName": "Aetheryte",
+  "tagline": "Le repo de plugins Dalamud & Umbra de Soratix.",
+  "baseUrl": "https://aetheryte.soratix.fr",
+  "discordUrl": "",
+  "githubUrl": "",
+  "umbraInstructions": "Téléchargez le fichier du plugin, puis ouvrez Umbra en jeu → Paramètres → Plugins et ajoutez-le."
+}

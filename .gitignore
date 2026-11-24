@@ -1,0 +1,8 @@
+# Les fichiers déposés dans l'inbox sont temporaires
+inbox/**/*
+!inbox/**/
+!inbox/**/.gitkeep
+
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
