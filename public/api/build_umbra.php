@@ -10,6 +10,7 @@ require_once __DIR__ . '/lib.php';
 
 const UMBRA_PREFIX = 'Umbra';
 const UMBRA_ASSET = '/\.dll$/i';
+const UMBRA_LANGS = ['en'];   // README.en.md, … lus en plus du README.md (français)
 
 /** ['items' => widgets, 'stats' => statistiques par dépôt] (avec cache). */
 function umbra_data(): array
@@ -23,6 +24,19 @@ function umbra_data(): array
             $release = latest_stable($releases);
             $readme = parse_umbra_readme(raw_file($name, 'README.md') ?? '');
             $asset = find_asset($release, UMBRA_ASSET) ?? ($release['assets'][0] ?? null);
+
+            // Traductions : README.<langue>.md dans le dépôt (ex. README.en.md).
+            $translations = [];
+            foreach (UMBRA_LANGS as $lang) {
+                $tr = parse_umbra_readme(raw_file($name, "README.$lang.md") ?? '');
+                if ($tr['title'] || $tr['intro'] || $tr['features']) {
+                    $translations[$lang] = array_filter([
+                        'Name'        => $tr['title'],
+                        'Description' => $tr['intro'],
+                        'Features'    => $tr['features'] ?: null,
+                    ]);
+                }
+            }
 
             $items[] = [
                 'Owner'        => OWNER,
@@ -39,6 +53,7 @@ function umbra_data(): array
                 'ReleaseUrl'   => $release['html_url'] ?? null,
                 'DownloadUrl'  => $asset['browser_download_url'] ?? null,
                 'DownloadName' => $asset['name'] ?? null,
+                'Translations' => (object) $translations,
             ];
             $stats[$name] = release_stats($name, $releases, UMBRA_ASSET) + ['Repo' => $name];
         }
@@ -47,10 +62,13 @@ function umbra_data(): array
     });
 }
 
-/** Titre (sans le préfixe "Umbra –"), nom du widget en jeu et puces de la section Fonctionnalités. */
+/**
+ * Titre (sans le préfixe "Umbra –"), phrase d'introduction (premier paragraphe sous le titre,
+ * hors lien de langue et encadré "> …"), nom du widget en jeu et puces de la section Fonctionnalités.
+ */
 function parse_umbra_readme(string $md): array
 {
-    $info = ['title' => null, 'widget' => null, 'features' => []];
+    $info = ['title' => null, 'intro' => null, 'widget' => null, 'features' => []];
     if ($md === '') {
         return $info;
     }
@@ -63,11 +81,22 @@ function parse_umbra_readme(string $md): array
         $info['widget'] = $m[1];
     }
 
+    $afterTitle = false;
     $inSection = false;
     foreach (preg_split('/\r?\n/', $md) as $line) {
+        if (preg_match('/^#\s+/', $line)) {
+            $afterTitle = true;
+            continue;
+        }
         if (preg_match('/^##\s+(.*)$/', $line, $m)) {
+            $afterTitle = false;
             $inSection = (bool) preg_match('/fonctionnalit|features/iu', $m[1]);
             continue;
+        }
+        $text = trim($line);
+        if ($afterTitle && $info['intro'] === null && $text !== ''
+            && strpos($text, '](README') === false && $text[0] !== '>') {
+            $info['intro'] = strip_md($text);
         }
         if ($inSection && preg_match('/^-\s+(.+)$/', $line, $m)) {
             $info['features'][] = strip_md($m[1]);

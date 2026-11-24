@@ -130,8 +130,20 @@ window.SoraXIV = (() => {
     return s.charAt(0).toUpperCase() + s.slice(1);
   };
 
+  // Widget Umbra dans la langue du site : README.<langue>.md du dépôt s'il existe, sinon le français.
+  // Ajoute Short (description courte) ; Name et Features sont traduits quand c'est possible.
+  const localizeUmbra = (p) => {
+    const tr = p.Translations && !Array.isArray(p.Translations) ? p.Translations[lang] : null;
+    return {
+      ...p,
+      Name: (tr && tr.Name) || p.Name,
+      Short: (tr && tr.Description) || cleanUmbraDescription(p.Description),
+      Features: (tr && tr.Features) || p.Features || [],
+    };
+  };
+
   return {
-    t, lang, locale,
+    t, lang, locale, localizeUmbra,
     $, el, loadJson, safeUrl, formatDate, formatNumber, toast, copy,
     copyButton, copyInput, copyField, icon, site, bindSearch, cleanUmbraDescription,
   };

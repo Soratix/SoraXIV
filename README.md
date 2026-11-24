@@ -73,6 +73,19 @@ Le résultat est mis en cache 15 minutes. Si GitHub ne répond pas, le dernier c
 
 **Masquer un dépôt** : ajoutez-lui le topic GitHub `soraxiv-hidden`.
 
+### Version anglaise d'un widget
+
+Le site est bilingue (FR/EN, selon la langue du visiteur). Pour qu'un widget s'affiche en anglais,
+ajoutez un **`README.en.md`** à son dépôt, construit comme le README français :
+
+- `# Umbra – <Nom anglais>` : le titre devient le nom du widget en anglais ;
+- le **premier paragraphe** sous le titre devient la description courte (la ligne de liens
+  `[Français](README.md) · **English**` et les encadrés `> …` sont ignorés) ;
+- les puces de la section `## Features` deviennent les fonctionnalités.
+
+Sans `README.en.md`, le widget reste en français sur la version anglaise du site.
+Le nom du widget en jeu (`« … »`) est toujours lu dans le README français.
+
 ## Statistiques de téléchargement
 
 GitHub ne fournit qu'un compteur total par fichier de release, sans historique. À chaque

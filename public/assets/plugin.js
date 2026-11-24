@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
   const {
-    t, lang, locale, $, el, loadJson, safeUrl, formatDate, formatNumber, copyInput, copyField, icon, site, cleanUmbraDescription,
+    t, lang, locale, $, el, loadJson, safeUrl, formatDate, formatNumber, copyInput, copyField, icon, site, localizeUmbra,
   } = SoraXIV;
 
   const params = new URLSearchParams(location.search);
@@ -50,11 +50,12 @@
       }
     } else {
       const list = await loadJson(s.umbraApiUrl || 'api/umbra.php');
-      const d = list.find((x) => x.Repo === id);
+      const found = list.find((x) => x.Repo === id);
+      const d = found && localizeUmbra(found);
       if (d) {
         p = {
           name: d.Name || d.Repo,
-          short: cleanUmbraDescription(d.Description),
+          short: d.Short,
           description: null,
           features: d.Features || [],
           version: d.Version,

@@ -1,6 +1,6 @@
 (async () => {
   'use strict';
-  const { t, $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch, site, cleanUmbraDescription } = SoraXIV;
+  const { t, $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch, site, localizeUmbra } = SoraXIV;
 
   let items = [];
 
@@ -16,7 +16,7 @@
           el('p', { class: 'meta' }, [p.Version && `v${p.Version}`, date && t('common.updated', date)].filter(Boolean).join(' · ')),
         ),
       ),
-      el('p', { class: 'desc short' }, cleanUmbraDescription(p.Description) || ''),
+      el('p', { class: 'desc short' }, p.Short || ''),
       el('div', { class: 'install-fields' },
         copyField(t('umbra.owner'), p.Owner),
         copyField(t('umbra.repo'), p.Repo),
@@ -41,8 +41,10 @@
     // Liste générée automatiquement par le serveur depuis les dépôts GitHub "Umbra*".
     const data = await loadJson((await site).umbraApiUrl || 'api/umbra.php');
     items = (Array.isArray(data) ? data : [])
+      .map(localizeUmbra)
+      .sort((a, b) => (a.Name || '').localeCompare(b.Name || '', undefined, { sensitivity: 'base' }))
       .map((p) => Object.assign(p, {
-        _search: [p.Name, p.Repo, p.Widget, p.Description, ...(p.Features || []), ...(p.Tags || [])].join(' ').toLowerCase(),
+        _search: [p.Name, p.Repo, p.Widget, p.Short, p.Description, ...(p.Features || []), ...(p.Tags || [])].join(' ').toLowerCase(),
       }));
     $('#count').textContent = items.length;
     render(items);
