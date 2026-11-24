@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SoraXIV</title>
-  <meta name="description" content="Plugins Dalamud et widgets Umbra pour Final Fantasy XIV, par Soratix.">
+  <meta name="description" content="Plugins Dalamud et widgets Umbra pour Final Fantasy XIV, par Soratix." data-i18n-attr="content:meta.home">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,43 +25,44 @@
     <div class="crystal" aria-hidden="true">
       <svg viewBox="0 0 64 96"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff3ff"/><stop offset=".5" stop-color="#4fb6e8"/><stop offset="1" stop-color="#1d4f8f"/></linearGradient></defs><path d="M32 2 58 40 32 94 6 40Z" fill="url(#cg)"/><path d="M32 2 32 94 6 40Z" fill="#fff" opacity=".18"/><path d="M6 40h52" stroke="#fff" stroke-opacity=".35"/></svg>
     </div>
-    <p class="eyebrow">Soratix présente</p>
+    <p class="eyebrow" data-i18n="home.eyebrow">Soratix présente</p>
     <h1 data-site-name>SoraXIV</h1>
-    <p class="tagline" data-tagline>Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.</p>
+    <p class="tagline" data-tagline data-i18n="home.tagline">Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.</p>
   </header>
 
   <main class="choices">
     <a class="choice dalamud" href="dalamud.html">
       <span class="choice-kicker">Plugins</span>
       <h2>Dalamud</h2>
-      <p>Ajoutez mon repo une seule fois dans Dalamud : tous mes plugins et leurs mises à jour arrivent automatiquement.</p>
+      <p data-i18n="home.dalamud.text">Ajoutez mon repo une seule fois dans Dalamud : tous mes plugins et leurs mises à jour arrivent automatiquement.</p>
       <span class="choice-count" id="count-dalamud">…</span>
     </a>
     <a class="choice umbra" href="umbra.html">
       <span class="choice-kicker">Widgets</span>
       <h2>Umbra</h2>
-      <p>Des widgets pour la barre d'outils Umbra : deux champs à copier dans Umbra, ou le fichier à télécharger.</p>
+      <p data-i18n="home.umbra.text">Des widgets pour la barre d'outils Umbra : deux champs à copier dans Umbra, ou le fichier à télécharger.</p>
       <span class="choice-count" id="count-umbra">…</span>
     </a>
   </main>
 
   <footer>
-    <span data-site-name>SoraXIV</span> · Projet de fan non affilié à Square Enix.
+    <span data-site-name>SoraXIV</span> · <span data-i18n="footer.disclaimer">Projet de fan non affilié à Square Enix.</span>
     <span id="footer-links"></span>
   </footer>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/common.js"></script>
   <script>
     (async () => {
       const { $, loadJson, site } = SoraXIV;
+      const { t } = I18n;
       const s = await site;
-      const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
       loadJson('repo.json')
-        .then((r) => ($('#count-dalamud').textContent = plural(r.length, 'plugin', 'plugins')))
-        .catch(() => ($('#count-dalamud').textContent = 'Voir les plugins'));
+        .then((r) => ($('#count-dalamud').textContent = t('home.plugins', r.length)))
+        .catch(() => ($('#count-dalamud').textContent = t('home.seePlugins')));
       loadJson(s.umbraApiUrl || 'api/umbra.php')
-        .then((r) => ($('#count-umbra').textContent = plural(r.length, 'widget', 'widgets')))
-        .catch(() => ($('#count-umbra').textContent = 'Voir les widgets'));
+        .then((r) => ($('#count-umbra').textContent = t('home.widgets', r.length)))
+        .catch(() => ($('#count-umbra').textContent = t('home.seeWidgets')));
     })();
   </script>
 </body>

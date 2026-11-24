@@ -20,7 +20,7 @@ window.SoraCharts = (() => {
     return { max: Math.max(step * Math.ceil(max / step), step), step: Math.max(1, step) };
   }
 
-  const fmt = (n) => Number(n).toLocaleString('fr-FR');
+  const fmt = (n) => Number(n).toLocaleString(window.I18n.locale);
 
   // Cadre commun : conteneur, info-bulle, redessin à chaque changement de largeur.
   function frame(container, height, draw) {
@@ -87,7 +87,7 @@ window.SoraCharts = (() => {
       svg.append(svgEl('path', { class: 'line', d: `M${pts.map((p) => p.join(',')).join(' L')}` }));
 
       // Dates de début et de fin seulement.
-      const dateLabel = (d) => d.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      const dateLabel = (d) => d.date.toLocaleDateString(window.I18n.locale, { day: 'numeric', month: 'short' });
       [[0, 'start'], [data.length - 1, 'end']].forEach(([i, anchor]) => {
         const t = svgEl('text', { x: pts[i][0], y: base + 18, 'text-anchor': anchor, class: 'tick' });
         t.textContent = dateLabel(data[i]);

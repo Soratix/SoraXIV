@@ -2,6 +2,7 @@
 window.SoraXIV = (() => {
   'use strict';
 
+  const { t, lang, locale } = window.I18n;
   const $ = (sel, root = document) => root.querySelector(sel);
 
   const el = (tag, attrs = {}, ...children) => {
@@ -25,7 +26,7 @@ window.SoraXIV = (() => {
   const formatDate = (v) => {
     if (v == null || v === '') return null;
     const d = /^\d+$/.test(String(v)) ? new Date(Number(v) * 1000) : new Date(v);
-    return isNaN(d) ? null : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return isNaN(d) ? null : d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
   };
 
   function toast(msg) {
@@ -37,7 +38,7 @@ window.SoraXIV = (() => {
     toast.timer = setTimeout(() => (t.hidden = true), 1800);
   }
 
-  async function copy(text, label = 'Copié !') {
+  async function copy(text, label = t('common.copied')) {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -55,7 +56,7 @@ window.SoraXIV = (() => {
   const ICON_DONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
   // Petit bouton icône "copier", placé à droite d'un champ.
-  function copyButton(getValue, toastMsg, label = 'Copier') {
+  function copyButton(getValue, toastMsg, label = t('common.copy')) {
     const btn = el('button', { class: 'copy-icon', type: 'button', title: label, 'aria-label': label });
     btn.innerHTML = ICON_COPY;
     btn.addEventListener('click', async () => {
@@ -72,7 +73,7 @@ window.SoraXIV = (() => {
   function copyInput(value, { id, label, toastMsg, ariaLabel } = {}) {
     const input = el('input', { id, type: 'text', readonly: true, value, 'aria-label': ariaLabel || label, onfocus: (e) => e.target.select() });
     return el('div', { class: 'copy-input' }, input,
-      copyButton(() => input.value, toastMsg || 'Copié !', `Copier ${label ? label.toLowerCase() : ''}`.trim()));
+      copyButton(() => input.value, toastMsg || t('common.copied'), label ? `${t('common.copy')} (${label})` : t('common.copy')));
   }
 
   // Champ avec son libellé au-dessus.
@@ -80,7 +81,7 @@ window.SoraXIV = (() => {
     const id = 'f' + Math.random().toString(36).slice(2, 8);
     return el('div', { class: 'copy-field' },
       el('label', { for: id }, label),
-      copyInput(value, { id, label, toastMsg: toastMsg || `${label} copié !` }),
+      copyInput(value, { id, label, toastMsg: toastMsg || t('common.fieldCopied', label) }),
     );
   }
 
@@ -101,7 +102,9 @@ window.SoraXIV = (() => {
       const page = document.body.dataset.page;
       document.title = page ? `${page} · ${s.siteName}` : s.siteName;
     }
-    if (s.tagline) document.querySelectorAll('[data-tagline]').forEach((n) => (n.textContent = s.tagline));
+    // tagline : { "fr": "…", "en": "…" } dans site.json (sinon le texte traduit par défaut reste)
+    const tagline = s.tagline && typeof s.tagline === 'object' ? s.tagline[lang] : null;
+    if (tagline) document.querySelectorAll('[data-tagline]').forEach((n) => (n.textContent = tagline));
     const links = $('#footer-links');
     if (links) {
       if (safeUrl(s.githubUrl)) links.append(el('a', { href: s.githubUrl, target: '_blank', rel: 'noopener' }, 'GitHub'));
@@ -117,8 +120,8 @@ window.SoraXIV = (() => {
     });
   }
 
-  // Nombre entier formaté à la française : 1 234
-  const formatNumber = (n) => Number(n || 0).toLocaleString('fr-FR');
+  // Nombre entier formaté selon la langue : 1 234 / 1,234
+  const formatNumber = (n) => Number(n || 0).toLocaleString(locale);
 
   // "Widget Umbra (FFXIV) : resets et…" → "Resets et…"
   const cleanUmbraDescription = (d) => {
@@ -128,6 +131,7 @@ window.SoraXIV = (() => {
   };
 
   return {
+    t, lang, locale,
     $, el, loadJson, safeUrl, formatDate, formatNumber, toast, copy,
     copyButton, copyInput, copyField, icon, site, bindSearch, cleanUmbraDescription,
   };

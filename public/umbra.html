@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Umbra · SoraXIV</title>
-  <meta name="description" content="Widgets Umbra de Soratix pour Final Fantasy XIV.">
+  <meta name="description" content="Widgets Umbra de Soratix pour Final Fantasy XIV." data-i18n-attr="content:home.umbra.text">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,32 +24,33 @@
   <header class="page-head">
     <p class="eyebrow umbra-accent">Widgets</p>
     <h1>Umbra</h1>
-    <p class="tagline">Des widgets pour la barre d'outils <a href="https://github.com/una-xiv/umbra" target="_blank" rel="noopener">Umbra</a>, installables en deux champs.</p>
+    <p class="tagline" data-i18n-html="umbra.tagline">Des widgets pour la barre d'outils <a href="https://github.com/una-xiv/umbra" target="_blank" rel="noopener">Umbra</a>, installables en deux champs.</p>
 
     <section class="panel" aria-labelledby="how-title">
-      <h2 id="how-title">Installer un widget</h2>
+      <h2 id="how-title" data-i18n="umbra.howTitle">Installer un widget</h2>
       <ol class="steps">
-        <li>Installez d'abord <strong>Umbra</strong> depuis <code>/xlplugins</code> si ce n'est pas déjà fait.</li>
-        <li>En jeu, ouvrez les <strong>paramètres d'Umbra → Plugins</strong> et choisissez d'ajouter un dépôt GitHub.</li>
-        <li>Copiez le <strong>Propriétaire</strong> et le <strong>Dépôt</strong> du widget ci-dessous, puis installez. Umbra proposera ensuite les mises à jour tout seul.</li>
-        <li>Passez la barre d'outils en mode édition et ajoutez le widget indiqué.</li>
+        <li data-i18n-html="umbra.step1">Installez d'abord <strong>Umbra</strong> depuis <code>/xlplugins</code> si ce n'est pas déjà fait.</li>
+        <li data-i18n-html="umbra.step2">En jeu, ouvrez les <strong>paramètres d'Umbra → Plugins</strong> et choisissez d'ajouter un dépôt GitHub.</li>
+        <li data-i18n-html="umbra.step3">Copiez le <strong>Propriétaire</strong> et le <strong>Dépôt</strong> du widget ci-dessous, puis installez. Umbra proposera ensuite les mises à jour tout seul.</li>
+        <li data-i18n-html="umbra.step4">Passez la barre d'outils en mode édition et ajoutez le widget indiqué.</li>
       </ol>
     </section>
   </header>
 
   <main>
     <div class="toolbar">
-      <h2 class="section-title">Mes widgets <span class="count" id="count"></span></h2>
-      <input id="search" class="search" type="search" placeholder="Rechercher…" aria-label="Rechercher un widget">
+      <h2 class="section-title"><span data-i18n="umbra.list">Mes widgets</span> <span class="count" id="count"></span></h2>
+      <input id="search" class="search" type="search" placeholder="Rechercher…" aria-label="Rechercher un widget" data-i18n-attr="placeholder:common.search;aria-label:umbra.search">
     </div>
-    <div id="grid" class="grid" aria-live="polite"><p class="empty">Chargement des widgets…</p></div>
+    <div id="grid" class="grid" aria-live="polite"><p class="empty" data-i18n="umbra.loading">Chargement des widgets…</p></div>
   </main>
 
   <footer>
-    <span data-site-name>SoraXIV</span> · Projet de fan non affilié à Square Enix.
+    <span data-site-name>SoraXIV</span> · <span data-i18n="footer.disclaimer">Projet de fan non affilié à Square Enix.</span>
     <span id="footer-links"></span>
   </footer>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/common.js"></script>
   <script src="assets/umbra.js"></script>
 </body>

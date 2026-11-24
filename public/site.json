@@ -1,6 +1,9 @@
 {
   "siteName": "SoraXIV",
-  "tagline": "Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.",
+  "tagline": {
+    "fr": "Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.",
+    "en": "My handmade Dalamud plugins and Umbra widgets for Final Fantasy XIV."
+  },
   "dalamudRepoUrl": "https://soraxiv.soratix.fr/repo.json",
   "githubUrl": "https://github.com/Soratix",
   "discordUrl": ""

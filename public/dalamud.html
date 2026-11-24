@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dalamud · SoraXIV</title>
-  <meta name="description" content="Repo Dalamud de Soratix : plugins pour Final Fantasy XIV.">
+  <meta name="description" content="Repo Dalamud de Soratix : plugins pour Final Fantasy XIV." data-i18n-attr="content:dalamud.tagline">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,32 +24,33 @@
   <header class="page-head">
     <p class="eyebrow dalamud-accent">Plugins</p>
     <h1>Dalamud</h1>
-    <p class="tagline">Un seul repo à ajouter : Dalamud installe et met à jour tous mes plugins.</p>
+    <p class="tagline" data-i18n="dalamud.tagline">Un seul repo à ajouter : Dalamud installe et met à jour tous mes plugins.</p>
 
     <section class="panel" aria-labelledby="repo-title">
-      <h2 id="repo-title">Ajouter le repo</h2>
+      <h2 id="repo-title" data-i18n="dalamud.addRepo">Ajouter le repo</h2>
       <div id="repo-field" class="big"></div>
       <ol class="steps">
-        <li>En jeu, tapez <code>/xlsettings</code> et ouvrez l'onglet <strong>Expérimental</strong>.</li>
-        <li>Dans <strong>Custom Plugin Repositories</strong>, collez l'URL, cliquez sur <strong>+</strong>, vérifiez que la case est cochée puis <strong>Enregistrez</strong>.</li>
-        <li>Ouvrez <code>/xlplugins</code> → <strong>Tous les plugins</strong> et installez ceux de la liste ci-dessous.</li>
+        <li data-i18n-html="dalamud.step1">En jeu, tapez <code>/xlsettings</code> et ouvrez l'onglet <strong>Expérimental</strong>.</li>
+        <li data-i18n-html="dalamud.step2">Dans <strong>Custom Plugin Repositories</strong>, collez l'URL, cliquez sur <strong>+</strong>, vérifiez que la case est cochée puis <strong>Enregistrez</strong>.</li>
+        <li data-i18n-html="dalamud.step3">Ouvrez <code>/xlplugins</code> → <strong>Tous les plugins</strong> et installez ceux de la liste ci-dessous.</li>
       </ol>
     </section>
   </header>
 
   <main>
     <div class="toolbar">
-      <h2 class="section-title">Plugins du repo <span class="count" id="count"></span></h2>
-      <input id="search" class="search" type="search" placeholder="Rechercher…" aria-label="Rechercher un plugin">
+      <h2 class="section-title"><span data-i18n="dalamud.list">Plugins du repo</span> <span class="count" id="count"></span></h2>
+      <input id="search" class="search" type="search" placeholder="Rechercher…" aria-label="Rechercher un plugin" data-i18n-attr="placeholder:common.search;aria-label:dalamud.search">
     </div>
-    <div id="grid" class="grid" aria-live="polite"><p class="empty">Chargement du repo…</p></div>
+    <div id="grid" class="grid" aria-live="polite"><p class="empty" data-i18n="dalamud.loading">Chargement du repo…</p></div>
   </main>
 
   <footer>
-    <span data-site-name>SoraXIV</span> · Projet de fan non affilié à Square Enix.
+    <span data-site-name>SoraXIV</span> · <span data-i18n="footer.disclaimer">Projet de fan non affilié à Square Enix.</span>
     <span id="footer-links"></span>
   </footer>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/common.js"></script>
   <script src="assets/dalamud.js"></script>
 </body>

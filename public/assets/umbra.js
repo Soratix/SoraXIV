@@ -1,6 +1,6 @@
 (async () => {
   'use strict';
-  const { $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch, site, cleanUmbraDescription } = SoraXIV;
+  const { t, $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch, site, cleanUmbraDescription } = SoraXIV;
 
   let items = [];
 
@@ -13,17 +13,17 @@
         icon(p.Name, p.IconUrl),
         el('div', {},
           el('h3', {}, el('a', { href: detail }, p.Name || p.Repo)),
-          el('p', { class: 'meta' }, [p.Version && `v${p.Version}`, date && `mis à jour le ${date}`].filter(Boolean).join(' · ')),
+          el('p', { class: 'meta' }, [p.Version && `v${p.Version}`, date && t('common.updated', date)].filter(Boolean).join(' · ')),
         ),
       ),
       el('p', { class: 'desc short' }, cleanUmbraDescription(p.Description) || ''),
       el('div', { class: 'install-fields' },
-        copyField('Propriétaire', p.Owner),
-        copyField('Dépôt', p.Repo),
+        copyField(t('umbra.owner'), p.Owner),
+        copyField(t('umbra.repo'), p.Repo),
       ),
       el('div', { class: 'actions' },
-        el('a', { class: 'btn btn-gold', href: detail }, 'Détails'),
-        safeUrl(p.DownloadUrl) && el('a', { class: 'btn', href: p.DownloadUrl, title: p.DownloadName || '' }, 'Télécharger'),
+        el('a', { class: 'btn btn-gold', href: detail }, t('common.details')),
+        safeUrl(p.DownloadUrl) && el('a', { class: 'btn', href: p.DownloadUrl, title: p.DownloadName || '' }, t('common.download')),
       ),
     );
   }
@@ -31,7 +31,7 @@
   function render(list) {
     const grid = $('#grid');
     if (!list.length) {
-      grid.replaceChildren(el('p', { class: 'empty' }, items.length ? 'Aucun widget ne correspond à la recherche.' : 'Aucun widget publié pour le moment.'));
+      grid.replaceChildren(el('p', { class: 'empty' }, items.length ? t('umbra.noMatch') : t('umbra.empty')));
       return;
     }
     grid.replaceChildren(...list.map(card));
@@ -48,6 +48,6 @@
     render(items);
     bindSearch($('#search'), () => items, render);
   } catch {
-    $('#grid').replaceChildren(el('p', { class: 'empty' }, 'Impossible de charger la liste des widgets pour le moment.'));
+    $('#grid').replaceChildren(el('p', { class: 'empty' }, t('umbra.error')));
   }
 })();
