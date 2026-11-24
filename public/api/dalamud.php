@@ -2,7 +2,7 @@
 /**
  * SoraXIV — repo Dalamud combiné (servi sur /repo.json).
  *
- * Parcourt tous les dépôts publics de Soratix (sauf "Umbra*") et réunit leurs plugins Dalamud :
+ * Parcourt les dépôts publics de Soratix nommés "dalamud-<plugin>" et réunit leurs plugins :
  *   1. si la dernière release contient "latest.zip" (DalamudPackager), le manifest du plugin est lu
  *      dans le zip : version, nom, description… sont toujours ceux de la release publiée ;
  *   2. sinon, si le dépôt contient un "repo.json" à sa racine, ses entrées sont reprises telles quelles.
@@ -13,13 +13,14 @@
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 
+const DALAMUD_PREFIX = 'dalamud-';
 const DALAMUD_ASSET = 'latest.zip';
 
 serve_cached_json('dalamud', function (): array {
     $plugins = [];
     foreach (owner_repos() as $repo) {
         $name = (string) $repo['name'];
-        if (stripos($name, UMBRA_PREFIX) === 0) {
+        if (stripos($name, DALAMUD_PREFIX) !== 0) {
             continue;
         }
 
@@ -51,9 +52,10 @@ function entry_from_release(array $repo, array $release, array $asset): array
     $entry = $manifest;
     $entry += [
         'ApplicableVersion' => 'any',
-        'RepoUrl' => $repo['html_url'] ?? null,
         'Tags' => public_topics($repo),
     ];
+    // Toujours l'adresse actuelle du dépôt (le manifest peut garder un ancien nom).
+    $entry['RepoUrl'] = $repo['html_url'] ?? ($entry['RepoUrl'] ?? null);
     $entry['DownloadLinkInstall'] = $url;
     $entry['DownloadLinkUpdate'] = $url;
     $entry['DownloadLinkTesting'] = $url;

@@ -32,8 +32,8 @@ dev-router.php             ← reproduit le .htaccess pour le serveur PHP local
 URL du repo à donner aux joueurs : **`https://soraxiv.soratix.fr/repo.json`**
 
 Ce fichier est **généré par le serveur** (`api/dalamud.php`) : il réunit les plugins de **tous les
-dépôts publics de Soratix** (hors `Umbra*`, forks, archivés et topic `soraxiv-hidden`).
-Un dépôt est reconnu comme plugin Dalamud ainsi :
+dépôts publics de Soratix nommés `dalamud-<plugin>`** (ex. `dalamud-ActionLangSwap`), hors forks,
+archivés et topic `soraxiv-hidden`. Pour chacun :
 
 1. **Sa dernière release contient `latest.zip`** (le zip produit par DalamudPackager). Le manifest
    du plugin (`<InternalName>.json`) est lu dans le zip : nom, version, description, punchline, tags,
@@ -42,7 +42,11 @@ Un dépôt est reconnu comme plugin Dalamud ainsi :
    manifest n'en a pas.
 2. **Sinon**, si le dépôt a un `repo.json` à sa racine, ses entrées sont reprises telles quelles.
 
-**Publier un nouveau plugin** : créez le dépôt sur GitHub et publiez une release avec `latest.zip`.
+Le lien « Code source » utilise toujours l'adresse actuelle du dépôt, même si le manifest en garde
+une ancienne.
+
+**Publier un nouveau plugin** : créez le dépôt `dalamud-<plugin>` sur GitHub et publiez une release
+avec `latest.zip`.
 Il apparaît dans le repo au plus tard 15 minutes après, sans rien modifier ailleurs.
 Pour forcer la mise à jour : <https://soraxiv.soratix.fr/repo.json?refresh=1>.
 
