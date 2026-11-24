@@ -48,18 +48,6 @@ Pour forcer la mise à jour : <https://soraxiv.soratix.fr/repo.json?refresh=1>.
 
 Le manifest de chaque release est mis en cache : le zip n'est téléchargé qu'une fois par version.
 
-### Ancienne URL
-
-Pour que `https://soratix.fr/ffxiv/repo.json` suive aussi le repo combiné, faites-la rediriger vers
-`https://soraxiv.soratix.fr/repo.json`. Aujourd'hui, elle redirige vers le `repo.json` du dépôt
-ActionLangSwap. Cette redirection n'est pas dans le dépôt SoratixFr : elle est configurée
-directement sur le serveur (dans `ffxiv/.htaccess` par exemple) :
-
-```apache
-RewriteEngine On
-RewriteRule ^repo\.json$ https://soraxiv.soratix.fr/repo.json [R=301,L]
-```
-
 ## Umbra : 100 % automatique
 
 `api/umbra.php` interroge GitHub et liste **tous les dépôts publics de Soratix dont le nom commence
