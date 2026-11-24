@@ -1,5 +1,5 @@
-// Outils partagés par toutes les pages de l'Atelier.
-window.Atelier = (() => {
+// Outils partagés par toutes les pages de SoraXIV.
+window.SoraXIV = (() => {
   'use strict';
 
   const $ = (sel, root = document) => root.querySelector(sel);

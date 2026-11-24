@@ -1,7 +1,7 @@
-# L'Atelier de Soratix
+# SoraXIV
 
 Site de présentation de mes plugins **Dalamud** et widgets **Umbra** pour Final Fantasy XIV,
-hébergé sur <https://atelier.soratix.fr>.
+hébergé sur <https://soraxiv.soratix.fr>.
 
 | Page | Contenu |
 |------|---------|
@@ -64,9 +64,9 @@ Puis ouvrez <http://localhost:8080>.
 ## Mise en ligne sur OVH
 
 1. **Sous-domaine** : espace client OVH → Hébergements → *Multisite* → ajoutez
-   `atelier.soratix.fr` avec le dossier racine `atelier/public`, et activez le SSL.
+   `soraxiv.soratix.fr` avec le dossier racine `soraxiv/public`, et activez le SSL.
    Si la zone DNS de soratix.fr est chez OVH, l'enregistrement est créé automatiquement.
 2. **Déploiement**, au choix :
-   - **Git** : poussez ce dépôt sur GitHub, puis dans *Multisite* → `atelier.soratix.fr` →
-     *Configurer Git*, liez-le au dossier `atelier`. Le webhook fourni par OVH redéploie à chaque `git push`.
-   - **FTP/SFTP** : envoyez le contenu de `public/` dans `atelier/public`.
+   - **Git** : poussez ce dépôt sur GitHub, puis dans *Multisite* → `soraxiv.soratix.fr` →
+     *Configurer Git*, liez-le au dossier `soraxiv`. Le webhook fourni par OVH redéploie à chaque `git push`.
+   - **FTP/SFTP** : envoyez le contenu de `public/` dans `soraxiv/public`.

@@ -1,6 +1,6 @@
 (async () => {
   'use strict';
-  const { $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch } = Atelier;
+  const { $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch } = SoraXIV;
 
   let items = [];
 

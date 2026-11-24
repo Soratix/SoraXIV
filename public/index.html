@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L'Atelier de Soratix</title>
+  <title>SoraXIV</title>
   <meta name="description" content="Plugins Dalamud et widgets Umbra pour Final Fantasy XIV, par Soratix.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <body>
   <div class="sky" aria-hidden="true"></div>
   <nav class="nav">
-    <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span data-site-name>L'Atelier de Soratix</span></a>
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span data-site-name>SoraXIV</span></a>
     <div class="nav-links">
       <a href="dalamud.html">Dalamud</a>
       <a href="umbra.html">Umbra</a>
@@ -26,7 +26,7 @@
       <svg viewBox="0 0 64 96"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff3ff"/><stop offset=".5" stop-color="#4fb6e8"/><stop offset="1" stop-color="#1d4f8f"/></linearGradient></defs><path d="M32 2 58 40 32 94 6 40Z" fill="url(#cg)"/><path d="M32 2 32 94 6 40Z" fill="#fff" opacity=".18"/><path d="M6 40h52" stroke="#fff" stroke-opacity=".35"/></svg>
     </div>
     <p class="eyebrow">Soratix présente</p>
-    <h1 data-site-name>L'Atelier de Soratix</h1>
+    <h1 data-site-name>SoraXIV</h1>
     <p class="tagline" data-tagline>Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.</p>
   </header>
 
@@ -46,14 +46,14 @@
   </main>
 
   <footer>
-    <span data-site-name>L'Atelier de Soratix</span> · Projet de fan non affilié à Square Enix.
+    <span data-site-name>SoraXIV</span> · Projet de fan non affilié à Square Enix.
     <span id="footer-links"></span>
   </footer>
 
   <script src="assets/common.js"></script>
   <script>
     (async () => {
-      const { $, loadJson, site } = Atelier;
+      const { $, loadJson, site } = SoraXIV;
       const s = await site;
       const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
       loadJson(s.dalamudRepoDataUrl || s.dalamudRepoUrl || 'https://soratix.fr/ffxiv/repo.json')

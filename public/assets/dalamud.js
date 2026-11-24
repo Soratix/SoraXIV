@@ -1,6 +1,6 @@
 (async () => {
   'use strict';
-  const { $, el, loadJson, safeUrl, formatDate, copy, icon, site, bindSearch } = Atelier;
+  const { $, el, loadJson, safeUrl, formatDate, copy, icon, site, bindSearch } = SoraXIV;
 
   const s = await site;
   const repoUrl = s.dalamudRepoUrl || 'https://soratix.fr/ffxiv/repo.json';

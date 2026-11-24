@@ -29,7 +29,7 @@ $SourcesPath = Join-Path $Root 'umbra.sources.json'
 $OutPath = Join-Path $Root 'public\umbra.json'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-$Headers = @{ 'User-Agent' = 'atelier-umbra-updater'; 'Accept' = 'application/vnd.github+json' }
+$Headers = @{ 'User-Agent' = 'soraxiv-umbra-updater'; 'Accept' = 'application/vnd.github+json' }
 if ($env:GITHUB_TOKEN) { $Headers.Authorization = "Bearer $env:GITHUB_TOKEN" }
 
 function Invoke-GitHub([string]$Url) { Invoke-RestMethod -Uri $Url -Headers $Headers }

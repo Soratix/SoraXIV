@@ -1,4 +1,4 @@
-# L'Atelier de Soratix — configuration Apache (hébergement mutualisé OVH)
+# SoraXIV — configuration Apache (hébergement mutualisé OVH)
 
 Options -Indexes
 DirectoryIndex index.html
