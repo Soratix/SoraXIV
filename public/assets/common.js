@@ -51,15 +51,36 @@ window.SoraXIV = (() => {
     toast(label);
   }
 
-  // Champ en lecture seule + bouton copier.
+  const ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  const ICON_DONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+  // Petit bouton icône "copier", placé à droite d'un champ.
+  function copyButton(getValue, toastMsg, label = 'Copier') {
+    const btn = el('button', { class: 'copy-icon', type: 'button', title: label, 'aria-label': label });
+    btn.innerHTML = ICON_COPY;
+    btn.addEventListener('click', async () => {
+      await copy(getValue(), toastMsg);
+      btn.innerHTML = ICON_DONE;
+      btn.classList.add('done');
+      clearTimeout(btn.timer);
+      btn.timer = setTimeout(() => { btn.innerHTML = ICON_COPY; btn.classList.remove('done'); }, 1500);
+    });
+    return btn;
+  }
+
+  // Champ en lecture seule avec l'icône copier intégrée à droite.
+  function copyInput(value, { id, label, toastMsg, ariaLabel } = {}) {
+    const input = el('input', { id, type: 'text', readonly: true, value, 'aria-label': ariaLabel || label, onfocus: (e) => e.target.select() });
+    return el('div', { class: 'copy-input' }, input,
+      copyButton(() => input.value, toastMsg || 'Copié !', `Copier ${label ? label.toLowerCase() : ''}`.trim()));
+  }
+
+  // Champ avec son libellé au-dessus.
   function copyField(label, value, toastMsg) {
     const id = 'f' + Math.random().toString(36).slice(2, 8);
     return el('div', { class: 'copy-field' },
       el('label', { for: id }, label),
-      el('div', { class: 'copy-row' },
-        el('input', { id, type: 'text', readonly: true, value, onfocus: (e) => e.target.select() }),
-        el('button', { class: 'btn btn-small', type: 'button', onclick: () => copy(value, toastMsg || `${label} copié !`) }, 'Copier'),
-      ),
+      copyInput(value, { id, label, toastMsg: toastMsg || `${label} copié !` }),
     );
   }
 
@@ -96,5 +117,18 @@ window.SoraXIV = (() => {
     });
   }
 
-  return { $, el, loadJson, safeUrl, formatDate, toast, copy, copyField, icon, site, bindSearch };
+  // Nombre entier formaté à la française : 1 234
+  const formatNumber = (n) => Number(n || 0).toLocaleString('fr-FR');
+
+  // "Widget Umbra (FFXIV) : resets et…" → "Resets et…"
+  const cleanUmbraDescription = (d) => {
+    if (!d) return null;
+    const s = d.replace(/^widget umbra\s*(\(ffxiv\))?\s*[:\-–—]?\s*/i, '').trim();
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  };
+
+  return {
+    $, el, loadJson, safeUrl, formatDate, formatNumber, toast, copy,
+    copyButton, copyInput, copyField, icon, site, bindSearch, cleanUmbraDescription,
+  };
 })();

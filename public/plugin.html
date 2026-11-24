@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugin · SoraXIV</title>
+  <meta name="description" content="Détails d'un plugin Dalamud ou d'un widget Umbra de Soratix.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="Plugin">
+  <div class="sky" aria-hidden="true"></div>
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span data-site-name>SoraXIV</span></a>
+    <div class="nav-links">
+      <a href="dalamud.html" data-nav="dalamud">Dalamud</a>
+      <a href="umbra.html" data-nav="umbra">Umbra</a>
+    </div>
+  </nav>
+
+  <main id="detail" class="detail" aria-live="polite">
+    <p class="empty">Chargement…</p>
+  </main>
+
+  <footer>
+    <span data-site-name>SoraXIV</span> · Projet de fan non affilié à Square Enix.
+    <span id="footer-links"></span>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/plugin.js"></script>
+</body>
+</html>

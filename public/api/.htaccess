@@ -1,4 +1,4 @@
-# Seuls umbra.php et dalamud.php sont accessibles depuis le web
-<FilesMatch "^(lib|config|config\.example)\.php$">
+# Seuls dalamud.php, umbra.php et stats.php sont accessibles depuis le web
+<FilesMatch "^(lib|build_dalamud|build_umbra|config|config\.example)\.php$">
     Require all denied
 </FilesMatch>

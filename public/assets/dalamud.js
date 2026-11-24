@@ -1,43 +1,30 @@
 (async () => {
   'use strict';
-  const { $, el, loadJson, safeUrl, formatDate, copy, icon, site, bindSearch } = SoraXIV;
+  const { $, el, loadJson, safeUrl, formatDate, copyInput, icon, site, bindSearch } = SoraXIV;
 
   const s = await site;
   const repoUrl = s.dalamudRepoUrl || new URL('repo.json', location.href).href;
-  $('#repo-url').value = repoUrl;
-  $('#copy-repo').addEventListener('click', () => copy(repoUrl, 'URL du repo copiée !'));
+  $('#repo-field').append(copyInput(repoUrl, { label: 'URL du repo', ariaLabel: 'URL du repo Dalamud', toastMsg: 'URL du repo copiée !' }));
 
   let items = [];
 
   function card(p) {
     const version = p.IsTestingExclusive ? p.TestingAssemblyVersion : p.AssemblyVersion;
-    const testing = !p.IsTestingExclusive && p.TestingAssemblyVersion && p.TestingAssemblyVersion !== p.AssemblyVersion
-      ? p.TestingAssemblyVersion : null;
     const date = formatDate(p.LastUpdate);
-    const tags = Array.isArray(p.Tags) ? p.Tags : [];
+    const detail = `plugin.html?type=dalamud&id=${encodeURIComponent(p.InternalName)}`;
 
     return el('article', { class: 'card' },
       el('div', { class: 'card-head' },
         icon(p.Name, p.IconUrl),
         el('div', {},
-          el('h3', {}, p.Name || p.InternalName),
-          p.Punchline && el('p', { class: 'punchline' }, p.Punchline),
+          el('h3', {}, el('a', { href: detail }, p.Name || p.InternalName)),
+          el('p', { class: 'meta' }, [version && `v${version}`, date && `mis à jour le ${date}`].filter(Boolean).join(' · ')),
         ),
       ),
-      el('dl', { class: 'facts' },
-        version && [el('dt', {}, 'Version'), el('dd', {}, version)],
-        testing && [el('dt', {}, 'Testing'), el('dd', {}, testing)],
-        p.DalamudApiLevel && [el('dt', {}, 'API'), el('dd', {}, String(p.DalamudApiLevel))],
-        date && [el('dt', {}, 'Mise à jour'), el('dd', {}, date)],
-        p.Author && [el('dt', {}, 'Auteur'), el('dd', {}, p.Author)],
-      ),
-      p.Description && el('p', { class: 'desc' }, p.Description),
-      p.Changelog && el('details', { class: 'more' }, el('summary', {}, 'Notes de version'), el('p', {}, p.Changelog)),
-      tags.length > 0 && el('div', { class: 'badges' }, tags.map((t) => el('span', { class: 'badge' }, t))),
+      el('p', { class: 'desc short' }, p.Punchline || p.Description || ''),
       el('div', { class: 'actions' },
-        el('button', { class: 'btn btn-gold', type: 'button', onclick: () => copy(repoUrl, 'URL du repo copiée !') }, 'Copier le repo'),
+        el('a', { class: 'btn btn-gold', href: detail }, 'Détails'),
         safeUrl(p.RepoUrl) && el('a', { class: 'btn', href: p.RepoUrl, target: '_blank', rel: 'noopener' }, 'Code source'),
-        safeUrl(p.DownloadLinkInstall) && el('a', { class: 'btn btn-ghost', href: p.DownloadLinkInstall, title: 'Installation manuelle (déconseillée)' }, 'Zip'),
       ),
     );
   }
@@ -55,7 +42,6 @@
     // Le repo est servi par ce même site (/repo.json, généré par api/dalamud.php).
     const repo = await loadJson('repo.json');
     items = (Array.isArray(repo) ? repo : []).filter((p) => !p.IsHide)
-      .sort((a, b) => (a.Name || '').localeCompare(b.Name || '', 'fr'))
       .map((p) => Object.assign(p, {
         _search: [p.Name, p.InternalName, p.Punchline, p.Description, p.Author, ...(p.Tags || [])].join(' ').toLowerCase(),
       }));

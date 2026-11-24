@@ -6,8 +6,9 @@ hébergé sur <https://soraxiv.soratix.fr>.
 | Page | Contenu |
 |------|---------|
 | `index.html` | Accueil : choix Dalamud / Umbra |
-| `dalamud.html` | Repo Dalamud : URL à copier, instructions, fiche de chaque plugin (lue en direct) |
-| `umbra.html` | Widgets Umbra : les deux champs à copier dans Umbra (propriétaire + dépôt) ou le bouton de téléchargement |
+| `dalamud.html` | Repo Dalamud : URL à copier, instructions, une carte courte par plugin |
+| `umbra.html` | Widgets Umbra : une carte courte par widget avec les deux champs à copier dans Umbra |
+| `plugin.html?type=dalamud\|umbra&id=…` | Détails d'un plugin : description, fonctionnalités, notes de version, installation, courbe des téléchargements |
 
 **Rien n'est à mettre à jour à la main** : les deux pages se remplissent toutes seules depuis GitHub.
 
@@ -15,13 +16,15 @@ hébergé sur <https://soraxiv.soratix.fr>.
 
 ```
 public/                    ← SEUL dossier à mettre en ligne (racine du sous-domaine)
-  index.html, dalamud.html, umbra.html, assets/
+  index.html, dalamud.html, umbra.html, plugin.html, assets/
   site.json                ← nom du site, URL du repo Dalamud, liens
   .htaccess                ← HTTPS, /repo.json → api/dalamud.php, en-têtes
   .ovhconfig               ← PHP 8.3 sur OVH
   api/dalamud.php          ← repo Dalamud combiné, généré automatiquement
   api/umbra.php            ← liste automatique des widgets Umbra
-  api/lib.php              ← code commun (GitHub, cache)
+  api/stats.php            ← statistiques de téléchargement (?type=dalamud|umbra&id=…)
+  api/build_*.php          ← construction des listes Dalamud et Umbra
+  api/lib.php              ← code commun (GitHub, cache, statistiques)
   api/config.example.php   ← modèle pour le jeton GitHub (facultatif)
   api/cache/               ← cache généré sur le serveur (non versionné)
 dev-router.php             ← reproduit le .htaccess pour le serveur PHP local
@@ -69,6 +72,17 @@ Le résultat est mis en cache 15 minutes. Si GitHub ne répond pas, le dernier c
 `https://soraxiv.soratix.fr/api/umbra.php?refresh=1`.
 
 **Masquer un dépôt** : ajoutez-lui le topic GitHub `soraxiv-hidden`.
+
+## Statistiques de téléchargement
+
+GitHub ne fournit qu'un compteur total par fichier de release, sans historique. À chaque
+reconstruction du cache (au plus toutes les 15 minutes, dès qu'un joueur ou un visiteur charge
+une liste), le serveur additionne les téléchargements de toutes les releases d'un plugin
+(`latest.zip` pour Dalamud, `.dll` pour Umbra) et note ce total du jour dans
+`api/cache/history-<dépôt>.json`. La page de détails trace cette courbe : elle apparaît dès le
+deuxième jour de mesure.
+
+Ne supprimez pas les fichiers `history-*.json` du serveur : ils contiennent tout l'historique.
 
 ### Jeton GitHub (conseillé)
 

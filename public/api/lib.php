@@ -1,11 +1,10 @@
 <?php
 /**
- * SoraXIV — code partagé par les API (GitHub, cache, réponses JSON).
+ * SoraXIV — code partagé par les API (GitHub, cache, statistiques, réponses JSON).
  */
 declare(strict_types=1);
 
 const OWNER = 'Soratix';
-const UMBRA_PREFIX = 'Umbra';
 const HIDDEN_TOPIC = 'soraxiv-hidden';
 const CACHE_TTL = 900;      // 15 minutes
 const MIN_REFRESH = 60;     // ?refresh=1 ignoré si le cache a moins d'une minute
@@ -22,15 +21,11 @@ function github_token(): ?string
 }
 
 /**
- * Envoie la réponse JSON de $name depuis le cache, ou la reconstruit avec $build()
- * quand le cache a expiré. Si la reconstruction échoue, l'ancien cache est servi.
+ * Données de $name : depuis le cache, ou reconstruites avec $build() quand le cache a expiré.
+ * Si la reconstruction échoue, l'ancien cache est utilisé ; sans cache, l'exception remonte.
  */
-function serve_cached_json(string $name, callable $build): void
+function cached_build(string $name, callable $build): array
 {
-    header('Content-Type: application/json; charset=utf-8');
-    header('Access-Control-Allow-Origin: *');
-    header('Cache-Control: no-cache');
-
     if (!is_dir(CACHE_DIR)) {
         @mkdir(CACHE_DIR, 0755, true);
     }
@@ -38,38 +33,54 @@ function serve_cached_json(string $name, callable $build): void
     $age = is_file($file) ? time() - (int) filemtime($file) : PHP_INT_MAX;
     $refresh = isset($_GET['refresh']) && $age > MIN_REFRESH;
 
-    if ($age < CACHE_TTL && !$refresh) {
+    $read = function () use ($file): ?array {
+        $data = json_decode((string) @file_get_contents($file), true);
+        return is_array($data) ? $data : null;
+    };
+
+    if ($age < CACHE_TTL && !$refresh && ($data = $read()) !== null) {
         header('X-Cache: hit');
-        readfile($file);
-        return;
+        return $data;
     }
 
-    // Un seul rafraîchissement à la fois : les autres requêtes servent le cache existant.
+    // Un seul rafraîchissement à la fois : les autres requêtes utilisent le cache existant.
     $lock = @fopen(CACHE_DIR . "/$name.lock", 'c');
-    if ($lock && !flock($lock, LOCK_EX | LOCK_NB) && is_file($file)) {
+    if ($lock && !flock($lock, LOCK_EX | LOCK_NB) && ($data = $read()) !== null) {
         header('X-Cache: stale-locked');
-        readfile($file);
-        return;
+        return $data;
     }
 
     try {
-        $json = json_encode($build(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
-        write_atomic($file, $json);
+        $data = $build();
+        write_atomic($file, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         header('X-Cache: miss');
-        echo $json;
+        return $data;
     } catch (Throwable $e) {
-        if (is_file($file)) {
+        if (($data = $read()) !== null) {
             header('X-Cache: stale');
-            readfile($file);
-        } else {
-            http_response_code(502);
-            echo json_encode(['error' => 'GitHub indisponible : ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+            return $data;
         }
+        throw $e;
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+    }
+}
+
+/** Envoie $produce() en JSON ; en cas d'échec, une erreur 502 lisible. */
+function send_json(callable $produce): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    header('Access-Control-Allow-Origin: *');
+    header('Cache-Control: no-cache');
+    try {
+        $data = $produce();
+        echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    } catch (Throwable $e) {
+        http_response_code(502);
+        echo json_encode(['error' => 'GitHub indisponible : ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
     }
 }
 
@@ -81,23 +92,89 @@ function write_atomic(string $file, string $data): void
     }
 }
 
-/** Dépôts publics du propriétaire, hors forks, archivés et dépôts masqués. */
-function owner_repos(): array
+/** Dépôts publics du propriétaire dont le nom commence par $prefix (hors forks, archivés, masqués). */
+function owner_repos(string $prefix): array
 {
     $repos = github_json('https://api.github.com/users/' . OWNER . '/repos?per_page=100&type=owner');
     return array_values(array_filter($repos, fn($r) =>
-        empty($r['fork']) && empty($r['archived']) && empty($r['private'])
+        stripos((string) $r['name'], $prefix) === 0
+        && empty($r['fork']) && empty($r['archived']) && empty($r['private'])
         && !in_array(HIDDEN_TOPIC, (array) ($r['topics'] ?? []), true)));
 }
 
-/** Dernière release publiée d'un dépôt, ou null s'il n'en a pas. */
-function latest_release(string $repo): ?array
+/** Releases publiées d'un dépôt, de la plus récente à la plus ancienne (hors brouillons). */
+function repo_releases(string $repo): array
 {
     try {
-        return github_json('https://api.github.com/repos/' . OWNER . "/$repo/releases/latest");
+        $all = github_json('https://api.github.com/repos/' . OWNER . "/$repo/releases?per_page=100");
     } catch (Throwable $e) {
-        return null;
+        return [];
     }
+    return array_values(array_filter($all, fn($r) => empty($r['draft'])));
+}
+
+/** Dernière release stable (hors pré-versions), ou null. */
+function latest_stable(array $releases): ?array
+{
+    foreach ($releases as $r) {
+        if (empty($r['prerelease'])) {
+            return $r;
+        }
+    }
+    return null;
+}
+
+/** Premier fichier de la release dont le nom correspond à $pattern (regex), ou null. */
+function find_asset(?array $release, string $pattern): ?array
+{
+    foreach ((array) ($release['assets'] ?? []) as $a) {
+        if (preg_match($pattern, (string) $a['name'])) {
+            return $a;
+        }
+    }
+    return null;
+}
+
+/**
+ * Statistiques de téléchargement d'un dépôt : total, détail par version (fichiers correspondant
+ * à $pattern) et historique quotidien du total, enregistré dans le cache à chaque reconstruction.
+ */
+function release_stats(string $repo, array $releases, string $pattern): array
+{
+    $perVersion = [];
+    $total = 0;
+    foreach ($releases as $r) {
+        $count = 0;
+        foreach ((array) ($r['assets'] ?? []) as $a) {
+            if (preg_match($pattern, (string) $a['name'])) {
+                $count += (int) $a['download_count'];
+            }
+        }
+        $total += $count;
+        $perVersion[] = [
+            'Version'    => preg_replace('/^v/i', '', (string) $r['tag_name']),
+            'Date'       => $r['published_at'] ?? null,
+            'Downloads'  => $count,
+            'Prerelease' => !empty($r['prerelease']),
+        ];
+    }
+    $perVersion = array_reverse($perVersion);   // de la plus ancienne à la plus récente
+
+    // Historique : une valeur par jour (UTC), la dernière mesure du jour l'emporte.
+    $histFile = CACHE_DIR . '/history-' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $repo) . '.json';
+    $history = json_decode((string) @file_get_contents($histFile), true);
+    if (!is_array($history)) {
+        $history = [];
+    }
+    $history[gmdate('Y-m-d')] = $total;
+    ksort($history);
+    write_atomic($histFile, json_encode($history));
+
+    $points = [];
+    foreach ($history as $day => $value) {
+        $points[] = ['Date' => $day, 'Total' => (int) $value];
+    }
+    return ['Total' => $total, 'Releases' => $perVersion, 'History' => $points];
 }
 
 /** Fichier brut de la branche par défaut d'un dépôt, ou null. (Hors quota de l'API GitHub.) */
