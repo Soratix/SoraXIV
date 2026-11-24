@@ -1,8 +1,8 @@
 {
-    "siteName":  "Aetheryte",
-    "tagline":  "Le repo de plugins Dalamud \u0026 Umbra de Soratix.",
-    "baseUrl":  "https://aetheryte.soratix.fr",
-    "discordUrl":  "",
-    "githubUrl":  "",
-    "umbraInstructions":  "Téléchargez le fichier du plugin, puis ouvrez Umbra en jeu → Paramètres → Plugins et ajoutez-le."
+  "siteName": "L'Atelier de Soratix",
+  "tagline": "Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.",
+  "dalamudRepoUrl": "https://soratix.fr/ffxiv/repo.json",
+  "dalamudRepoDataUrl": "https://raw.githubusercontent.com/Soratix/ActionLangSwap/main/repo.json",
+  "githubUrl": "https://github.com/Soratix",
+  "discordUrl": ""
 }

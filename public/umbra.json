@@ -1,3 +1,52 @@
 [
+    {
+        "Owner":  "Soratix",
+        "Repo":  "UmbraDailyChecklist",
+        "Name":  "Quotidien \u0026 hebdo",
+        "Widget":  "Quotidien \u0026 hebdo",
+        "Description":  "Widget Umbra (FFXIV) : resets et checklist quotidienne/hebdomadaire",
+        "Features":  [
+                         "Dans la barre : le nombre de tâches restantes et le compte à rebours jusqu\u0027au reset quotidien.",
+                         "Infobulle : les resets quotidien (15:00 UTC), hebdomadaire (mardi 08:00 UTC) et de Grande Compagnie (20:00 UTC).",
+                         "Clic : une checklist en deux sections.",
+                         "Clic sur une roulette, ou clic droit sur le widget : ouvre l\u0027outil de mission.",
+                         "Option : masquer les tâches déjà faites."
+                     ],
+        "Tags":  [
 
+                 ],
+        "RepoUrl":  "https://github.com/Soratix/UmbraDailyChecklist",
+        "Version":  "0.1.0",
+        "LastUpdate":  "2026-11-24T03:18:55Z",
+        "Changelog":  "Première version du widget « Quotidien \u0026 hebdo » pour Umbra 3.1.18.\n\n- Nombre de tâches restantes et compte à rebours du reset quotidien\n- Resets hebdomadaire et de Grande Compagnie dans l\u0027infobulle\n- Checklist : roulettes (au choix), tribus alliées, livre d\u0027Idylle, livraisons spéciales\n- Clic sur une roulette : ouvre l\u0027outil de mission",
+        "ReleaseUrl":  "https://github.com/Soratix/UmbraDailyChecklist/releases/tag/v0.1.0",
+        "DownloadUrl":  "https://github.com/Soratix/UmbraDailyChecklist/releases/download/v0.1.0/Umbra.DailyChecklist.dll",
+        "DownloadName":  "Umbra.DailyChecklist.dll"
+    },
+    {
+        "Owner":  "Soratix",
+        "Repo":  "UmbraTimedNodes",
+        "Name":  "Nœuds temporaires",
+        "Widget":  "Nœuds temporaires",
+        "Description":  "Widget Umbra (FFXIV) pour suivre les nœuds de récolte temporaires",
+        "Features":  [
+                         "Dans la barre : le prochain nœud, avec son objet, sa zone et un compte à rebours en temps réel. Une barre de progression montre le temps restant d\u0027un nœud actif.",
+                         "Infobulle : le niveau, le métier, les coordonnées, les objets récoltables et les horaires en heure d\u0027Eorzéa.",
+                         "Clic : la liste des nœuds, les actifs en vert en premier.",
+                         "Clic sur un nœud : pose un drapeau, ouvre la carte et vous téléporte à l\u0027aethérite harmonisée la plus proche. Ce comportement se règle.",
+                         "Nœuds suivis : cochez uniquement les nœuds qui vous intéressent, rangés par tranche de niveau, mineur et botaniste en alternance.",
+                         "Mode « Tous » : des filtres par métier, niveau et mots-clés.",
+                         "Alerte dans le chat quand un nœud apparaît (optionnelle)."
+                     ],
+        "Tags":  [
+
+                 ],
+        "RepoUrl":  "https://github.com/Soratix/UmbraTimedNodes",
+        "Version":  "0.1.0",
+        "LastUpdate":  "2026-11-24T02:01:48Z",
+        "Changelog":  "Première version du widget « Nœuds temporaires » pour Umbra 3.1.18.\n\n- Prochain nœud et compte à rebours dans la barre\n- Liste des nœuds (actifs en premier)\n- Clic : drapeau + carte + téléportation à l\u0027aethérite la plus proche\n- Nœuds suivis à cocher, par tranche de niveau\n- Alerte dans le chat (optionnelle)",
+        "ReleaseUrl":  "https://github.com/Soratix/UmbraTimedNodes/releases/tag/v0.1.0",
+        "DownloadUrl":  "https://github.com/Soratix/UmbraTimedNodes/releases/download/v0.1.0/Umbra.TimedNodes.dll",
+        "DownloadName":  "Umbra.TimedNodes.dll"
+    }
 ]

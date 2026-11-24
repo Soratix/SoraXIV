@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aetheryte — Repo de plugins FFXIV</title>
-  <meta name="description" content="Repo de plugins Dalamud et Umbra pour Final Fantasy XIV.">
+  <title>L'Atelier de Soratix</title>
+  <meta name="description" content="Plugins Dalamud et widgets Umbra pour Final Fantasy XIV, par Soratix.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,49 +13,56 @@
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span data-site-name>L'Atelier de Soratix</span></a>
+    <div class="nav-links">
+      <a href="dalamud.html">Dalamud</a>
+      <a href="umbra.html">Umbra</a>
+    </div>
+  </nav>
 
   <header class="hero">
     <div class="crystal" aria-hidden="true">
       <svg viewBox="0 0 64 96"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff3ff"/><stop offset=".5" stop-color="#4fb6e8"/><stop offset="1" stop-color="#1d4f8f"/></linearGradient></defs><path d="M32 2 58 40 32 94 6 40Z" fill="url(#cg)"/><path d="M32 2 32 94 6 40Z" fill="#fff" opacity=".18"/><path d="M6 40h52" stroke="#fff" stroke-opacity=".35"/></svg>
     </div>
-    <h1 id="site-name">Aetheryte</h1>
-    <p class="tagline" id="tagline">Le repo de plugins Dalamud &amp; Umbra.</p>
-
-    <section class="repo-box" aria-labelledby="repo-title">
-      <h2 id="repo-title">Ajouter le repo à Dalamud</h2>
-      <div class="repo-url">
-        <input id="repo-url" type="text" readonly aria-label="URL du repo Dalamud">
-        <button id="copy-btn" class="btn btn-gold" type="button">Copier</button>
-      </div>
-      <ol class="steps">
-        <li>En jeu, tapez <code>/xlsettings</code> et ouvrez l'onglet <strong>Expérimental</strong>.</li>
-        <li>Dans <strong>Custom Plugin Repositories</strong>, collez l'URL ci-dessus, cochez-la puis cliquez sur <strong>+</strong> et <strong>Enregistrer</strong>.</li>
-        <li>Ouvrez <code>/xlplugins</code> : les plugins d'Aetheryte apparaissent dans <strong>Tous les plugins</strong>.</li>
-      </ol>
-    </section>
+    <p class="eyebrow">Soratix présente</p>
+    <h1 data-site-name>L'Atelier de Soratix</h1>
+    <p class="tagline" data-tagline>Mes plugins Dalamud et widgets Umbra pour Final Fantasy XIV, faits main.</p>
   </header>
 
-  <main>
-    <div class="toolbar">
-      <div class="tabs" role="tablist">
-        <button class="tab active" role="tab" data-filter="all" aria-selected="true">Tous <span class="count" id="count-all">0</span></button>
-        <button class="tab" role="tab" data-filter="dalamud" aria-selected="false">Dalamud <span class="count" id="count-dalamud">0</span></button>
-        <button class="tab" role="tab" data-filter="umbra" aria-selected="false">Umbra <span class="count" id="count-umbra">0</span></button>
-      </div>
-      <input id="search" class="search" type="search" placeholder="Rechercher un plugin…" aria-label="Rechercher">
-    </div>
-
-    <p class="umbra-help" id="umbra-help" hidden></p>
-    <div id="grid" class="grid" aria-live="polite"></div>
-    <p id="empty" class="empty" hidden></p>
+  <main class="choices">
+    <a class="choice dalamud" href="dalamud.html">
+      <span class="choice-kicker">Plugins</span>
+      <h2>Dalamud</h2>
+      <p>Ajoutez mon repo une seule fois dans Dalamud : tous mes plugins et leurs mises à jour arrivent automatiquement.</p>
+      <span class="choice-count" id="count-dalamud">…</span>
+    </a>
+    <a class="choice umbra" href="umbra.html">
+      <span class="choice-kicker">Widgets</span>
+      <h2>Umbra</h2>
+      <p>Des widgets pour la barre d'outils Umbra : deux champs à copier dans Umbra, ou le fichier à télécharger.</p>
+      <span class="choice-count" id="count-umbra">…</span>
+    </a>
   </main>
 
   <footer>
-    <span id="footer-name">Aetheryte</span> · Projet de fan non affilié à Square Enix.
+    <span data-site-name>L'Atelier de Soratix</span> · Projet de fan non affilié à Square Enix.
     <span id="footer-links"></span>
   </footer>
 
-  <div id="toast" class="toast" role="status" hidden></div>
-  <script src="assets/app.js"></script>
+  <script src="assets/common.js"></script>
+  <script>
+    (async () => {
+      const { $, loadJson, site } = Atelier;
+      const s = await site;
+      const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+      loadJson(s.dalamudRepoDataUrl || s.dalamudRepoUrl || 'https://soratix.fr/ffxiv/repo.json')
+        .then((r) => ($('#count-dalamud').textContent = plural(r.length, 'plugin', 'plugins')))
+        .catch(() => ($('#count-dalamud').textContent = 'Voir les plugins'));
+      loadJson('umbra.json')
+        .then((r) => ($('#count-umbra').textContent = plural(r.length, 'widget', 'widgets')))
+        .catch(() => ($('#count-umbra').textContent = 'Voir les widgets'));
+    })();
+  </script>
 </body>
 </html>

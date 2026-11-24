@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Umbra · L'Atelier de Soratix</title>
+  <meta name="description" content="Widgets Umbra de Soratix pour Final Fantasy XIV.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="Umbra" class="theme-umbra">
+  <div class="sky" aria-hidden="true"></div>
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span data-site-name>L'Atelier de Soratix</span></a>
+    <div class="nav-links">
+      <a href="dalamud.html">Dalamud</a>
+      <a href="umbra.html" aria-current="page">Umbra</a>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <p class="eyebrow umbra-accent">Widgets</p>
+    <h1>Umbra</h1>
+    <p class="tagline">Des widgets pour la barre d'outils <a href="https://github.com/una-xiv/umbra" target="_blank" rel="noopener">Umbra</a>, installables en deux champs.</p>
+
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">Installer un widget</h2>
+      <ol class="steps">
+        <li>Installez d'abord <strong>Umbra</strong> depuis <code>/xlplugins</code> si ce n'est pas déjà fait.</li>
+        <li>En jeu, ouvrez les <strong>paramètres d'Umbra → Plugins</strong> et choisissez d'ajouter un dépôt GitHub.</li>
+        <li>Copiez le <strong>Propriétaire</strong> et le <strong>Dépôt</strong> du widget ci-dessous, puis installez. Umbra proposera ensuite les mises à jour tout seul.</li>
+        <li>Passez la barre d'outils en mode édition et ajoutez le widget indiqué.</li>
+      </ol>
+    </section>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <h2 class="section-title">Mes widgets <span class="count" id="count"></span></h2>
+      <input id="search" class="search" type="search" placeholder="Rechercher…" aria-label="Rechercher un widget">
+    </div>
+    <div id="grid" class="grid" aria-live="polite"><p class="empty">Chargement des widgets…</p></div>
+  </main>
+
+  <footer>
+    <span data-site-name>L'Atelier de Soratix</span> · Projet de fan non affilié à Square Enix.
+    <span id="footer-links"></span>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/umbra.js"></script>
+</body>
+</html>

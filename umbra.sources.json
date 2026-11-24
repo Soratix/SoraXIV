@@ -1,0 +1,8 @@
+{
+  "owner": "Soratix",
+  "discoverPrefix": "Umbra",
+  "plugins": [
+    { "repo": "UmbraDailyChecklist" },
+    { "repo": "UmbraTimedNodes" }
+  ]
+}

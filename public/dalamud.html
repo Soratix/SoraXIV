@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dalamud · L'Atelier de Soratix</title>
+  <meta name="description" content="Repo Dalamud de Soratix : plugins pour Final Fantasy XIV.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="Dalamud">
+  <div class="sky" aria-hidden="true"></div>
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span data-site-name>L'Atelier de Soratix</span></a>
+    <div class="nav-links">
+      <a href="dalamud.html" aria-current="page">Dalamud</a>
+      <a href="umbra.html">Umbra</a>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <p class="eyebrow dalamud-accent">Plugins</p>
+    <h1>Dalamud</h1>
+    <p class="tagline">Un seul repo à ajouter : Dalamud installe et met à jour tous mes plugins.</p>
+
+    <section class="panel" aria-labelledby="repo-title">
+      <h2 id="repo-title">Ajouter le repo</h2>
+      <div class="copy-row big">
+        <input id="repo-url" type="text" readonly aria-label="URL du repo Dalamud" value="https://soratix.fr/ffxiv/repo.json">
+        <button id="copy-repo" class="btn btn-gold" type="button">Copier</button>
+      </div>
+      <ol class="steps">
+        <li>En jeu, tapez <code>/xlsettings</code> et ouvrez l'onglet <strong>Expérimental</strong>.</li>
+        <li>Dans <strong>Custom Plugin Repositories</strong>, collez l'URL, cliquez sur <strong>+</strong>, vérifiez que la case est cochée puis <strong>Enregistrez</strong>.</li>
+        <li>Ouvrez <code>/xlplugins</code> → <strong>Tous les plugins</strong> et installez ceux de la liste ci-dessous.</li>
+      </ol>
+    </section>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <h2 class="section-title">Plugins du repo <span class="count" id="count"></span></h2>
+      <input id="search" class="search" type="search" placeholder="Rechercher…" aria-label="Rechercher un plugin">
+    </div>
+    <div id="grid" class="grid" aria-live="polite"><p class="empty">Chargement du repo…</p></div>
+  </main>
+
+  <footer>
+    <span data-site-name>L'Atelier de Soratix</span> · Projet de fan non affilié à Square Enix.
+    <span id="footer-links"></span>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/dalamud.js"></script>
+</body>
+</html>
