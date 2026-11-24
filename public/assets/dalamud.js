@@ -3,7 +3,7 @@
   const { $, el, loadJson, safeUrl, formatDate, copy, icon, site, bindSearch } = SoraXIV;
 
   const s = await site;
-  const repoUrl = s.dalamudRepoUrl || 'https://soratix.fr/ffxiv/repo.json';
+  const repoUrl = s.dalamudRepoUrl || new URL('repo.json', location.href).href;
   $('#repo-url').value = repoUrl;
   $('#copy-repo').addEventListener('click', () => copy(repoUrl, 'URL du repo copiée !'));
 
@@ -52,8 +52,8 @@
   }
 
   try {
-    // repoUrl est une redirection sans en-tête CORS : le navigateur lit la source directement.
-    const repo = await loadJson(s.dalamudRepoDataUrl || repoUrl).catch(() => loadJson(repoUrl));
+    // Le repo est servi par ce même site (/repo.json, généré par api/dalamud.php).
+    const repo = await loadJson('repo.json');
     items = (Array.isArray(repo) ? repo : []).filter((p) => !p.IsHide)
       .sort((a, b) => (a.Name || '').localeCompare(b.Name || '', 'fr'))
       .map((p) => Object.assign(p, {

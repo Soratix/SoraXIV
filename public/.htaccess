@@ -9,15 +9,14 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Repo Dalamud : https://soraxiv.soratix.fr/repo.json renvoie vers le fichier publié sur GitHub.
-# Pour changer la source du repo, modifiez uniquement cette ligne (et dalamudRepoDataUrl dans site.json).
-RewriteRule ^repo\.json$ https://raw.githubusercontent.com/Soratix/ActionLangSwap/main/repo.json [R=302,L]
+# Repo Dalamud : https://soraxiv.soratix.fr/repo.json est généré automatiquement
+# à partir de tous les dépôts GitHub de Soratix (voir api/dalamud.php).
+RewriteRule ^repo\.json$ api/dalamud.php [L]
 
 AddType application/json .json
 AddDefaultCharset utf-8
 
 <IfModule mod_headers.c>
-    # "always" : l'en-tête est aussi envoyé sur la redirection de repo.json
     Header always set Access-Control-Allow-Origin "*"
     # Revalidation à chaque visite : les mises à jour sont visibles tout de suite
     <FilesMatch "\.(html|json|css|js)$">
