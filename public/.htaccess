@@ -3,19 +3,23 @@
 Options -Indexes
 DirectoryIndex index.html
 
-# HTTPS obligatoire
 RewriteEngine On
+
+# HTTPS obligatoire
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Repo Dalamud : https://soraxiv.soratix.fr/repo.json renvoie vers le fichier publié sur GitHub.
+# Pour changer la source du repo, modifiez uniquement cette ligne (et dalamudRepoDataUrl dans site.json).
+RewriteRule ^repo\.json$ https://raw.githubusercontent.com/Soratix/ActionLangSwap/main/repo.json [R=302,L]
 
 AddType application/json .json
 AddDefaultCharset utf-8
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.json$">
-        Header set Access-Control-Allow-Origin "*"
-    </FilesMatch>
-    # Revalidation à chaque visite : les mises à jour du site et des listes sont visibles tout de suite
+    # "always" : l'en-tête est aussi envoyé sur la redirection de repo.json
+    Header always set Access-Control-Allow-Origin "*"
+    # Revalidation à chaque visite : les mises à jour sont visibles tout de suite
     <FilesMatch "\.(html|json|css|js)$">
         Header set Cache-Control "no-cache"
     </FilesMatch>

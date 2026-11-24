@@ -59,7 +59,7 @@
       loadJson(s.dalamudRepoDataUrl || s.dalamudRepoUrl || 'https://soratix.fr/ffxiv/repo.json')
         .then((r) => ($('#count-dalamud').textContent = plural(r.length, 'plugin', 'plugins')))
         .catch(() => ($('#count-dalamud').textContent = 'Voir les plugins'));
-      loadJson('umbra.json')
+      loadJson(s.umbraApiUrl || 'api/umbra.php')
         .then((r) => ($('#count-umbra').textContent = plural(r.length, 'widget', 'widgets')))
         .catch(() => ($('#count-umbra').textContent = 'Voir les widgets'));
     })();

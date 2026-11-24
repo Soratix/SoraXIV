@@ -1,7 +1,7 @@
-# Les fichiers déposés dans l'inbox sont temporaires
-inbox/**/*
-!inbox/**/
-!inbox/**/.gitkeep
+# Cache et secrets de l'API Umbra (générés sur le serveur)
+public/api/cache/*
+!public/api/cache/.htaccess
+public/api/config.php
 
 .claude/settings.local.json
 Thumbs.db

@@ -1,6 +1,6 @@
 (async () => {
   'use strict';
-  const { $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch } = SoraXIV;
+  const { $, el, loadJson, safeUrl, formatDate, copyField, icon, bindSearch, site } = SoraXIV;
 
   let items = [];
 
@@ -56,7 +56,8 @@
   }
 
   try {
-    const data = await loadJson('umbra.json');
+    // Liste générée automatiquement par le serveur depuis les dépôts GitHub "Umbra*".
+    const data = await loadJson((await site).umbraApiUrl || 'api/umbra.php');
     items = (Array.isArray(data) ? data : [])
       .sort((a, b) => (a.Name || '').localeCompare(b.Name || '', 'fr'))
       .map((p) => Object.assign(p, {

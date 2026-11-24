@@ -4,3 +4,7 @@
 *.zip binary
 *.dll binary
 *.png binary
+.ovhconfig text eol=lf
+*.php text eol=lf
+.htaccess text eol=lf
+
