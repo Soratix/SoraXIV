@@ -19,7 +19,7 @@ public/                    ← SEUL dossier à mettre en ligne (racine du sous-d
   index.html, dalamud.html, umbra.html, plugin.html, assets/
   site.json                ← nom du site, URL du repo Dalamud, liens
   .htaccess                ← HTTPS, /repo.json → api/dalamud.php, en-têtes
-  .ovhconfig               ← PHP 8.3 sur OVH
+  .htaccess, .ovhconfig    ← règles de l'ancien hébergement OVH (non utilisés sur le VPS)
   api/dalamud.php          ← repo Dalamud combiné, généré automatiquement
   api/umbra.php            ← liste automatique des widgets Umbra
   api/stats.php            ← statistiques de téléchargement (?type=dalamud|umbra&id=…)
@@ -99,8 +99,8 @@ Ne supprimez pas les fichiers `history-*.json` du serveur : ils contiennent tout
 
 ### Jeton GitHub (conseillé)
 
-Sans jeton, GitHub limite à 60 requêtes par heure et par adresse IP. Sur un hébergement mutualisé,
-cette adresse est partagée avec d'autres sites. Avec le cache de 15 minutes, chaque mise à jour
+Sans jeton, GitHub limite à 60 requêtes par heure et par adresse IP (celle du VPS, partagée avec
+les autres sites qui y tournent). Avec le cache de 15 minutes, chaque mise à jour
 coûte environ 1 requête par dépôt (Umbra et Dalamud confondus), ce qui suffit en général.
 Pour être tranquille :
 
@@ -121,14 +121,24 @@ Puis ouvrez <http://localhost:8080>. Les options `-d` remplacent un `php.ini` : 
 curl et zip, et donnent les certificats racines fournis par Git pour Windows. Le serveur local
 ignore le `.htaccess` ; `dev-router.php` reproduit la réécriture de `/repo.json`.
 
-## Mise en ligne sur OVH
+## Mise en ligne (VPS)
 
-1. **Sous-domaine** : espace client OVH → Hébergements → *Multisite* → ajoutez
-   `soraxiv.soratix.fr` avec le dossier racine `soraxiv/public`, et activez le SSL.
-2. **Déploiement**, au choix :
-   - **Git** : poussez ce dépôt sur GitHub, puis dans *Multisite* → `soraxiv.soratix.fr` →
-     *Configurer Git*, liez-le au dossier `soraxiv`. Le webhook fourni par OVH redéploie à chaque `git push`.
-   - **FTP/SFTP** : envoyez le contenu de `public/` dans `soraxiv/public`.
-3. Le dossier `public/api/cache/` doit être accessible en écriture par PHP (c'est le cas par défaut chez OVH).
-4. Vérifiez <https://soraxiv.soratix.fr/repo.json> et <https://soraxiv.soratix.fr/api/umbra.php> :
+Le site est servi par le Caddy frontal du VPS (dépôt `Sites/vps-infra`), avec PHP 8.4 (PHP-FPM),
+depuis `/srv/www/soraxiv.soratix.fr`. Les règles de l'ancien `.htaccess` (réécriture de
+`/repo.json`, fichiers internes de `api/` interdits, en-têtes) sont reprises dans le Caddyfile.
+
+1. **Déploiement** depuis le PC, dans Git Bash : `./deploy.sh`. Il envoie `public/` sur le VPS
+   sans toucher à `api/config.php` ni à `api/cache/`.
+2. **Une seule fois** : déposer le jeton et, lors de la migration depuis OVH, l'historique des
+   téléchargements (dossier `soraxiv/public/api/cache/` récupéré par FTP) :
+
+   ```bash
+   scp public/api/config.php vps:/srv/www/soraxiv.soratix.fr/api/
+   scp chemin/vers/cache/history-*.json vps:/tmp/
+   ssh vps   # puis, sur le VPS :
+   sudo install -o www-data -g www-data -m 640 /tmp/history-*.json /srv/www/soraxiv.soratix.fr/api/cache/
+   chmod 640 /srv/www/soraxiv.soratix.fr/api/config.php
+   ```
+
+3. Vérifiez <https://soraxiv.soratix.fr/repo.json> et <https://soraxiv.soratix.fr/api/umbra.php> :
    vous devez obtenir les listes en JSON.
