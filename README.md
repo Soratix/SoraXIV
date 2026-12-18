@@ -127,8 +127,10 @@ Le site est servi par le Caddy frontal du VPS (dépôt `Sites/vps-infra`), avec 
 depuis `/srv/www/soraxiv.soratix.fr`. Les règles de l'ancien `.htaccess` (réécriture de
 `/repo.json`, fichiers internes de `api/` interdits, en-têtes) sont reprises dans le Caddyfile.
 
-1. **Déploiement** depuis le PC, dans Git Bash : `./deploy.sh`. Il envoie `public/` sur le VPS
-   sans toucher à `api/config.php` ni à `api/cache/`.
+1. **Déploiement automatique** : un push sur `main` (dépôt GitHub `Soratix/SoraXIV`) envoie `public/`
+   sur le VPS (`.github/workflows/deploy.yml`, rsync sur SSH avec une clé limitée au dossier du
+   site). Lancement manuel possible dans l'onglet **Actions**. En secours, depuis le PC :
+   `bash deploy.sh` (Git Bash). Ni l'un ni l'autre ne touche à `api/config.php` ni à `api/cache/`.
 2. **Une seule fois** : déposer le jeton et, lors de la migration depuis OVH, l'historique des
    téléchargements (dossier `soraxiv/public/api/cache/` récupéré par FTP) :
 
@@ -142,3 +144,22 @@ depuis `/srv/www/soraxiv.soratix.fr`. Les règles de l'ancien `.htaccess` (réé
 
 3. Vérifiez <https://soraxiv.soratix.fr/repo.json> et <https://soraxiv.soratix.fr/api/umbra.php> :
    vous devez obtenir les listes en JSON.
+
+### Déploiement automatique : mise en place (une fois)
+
+1. Créer le dépôt `SoraXIV` sur GitHub (vide, sans README), puis depuis le PC :
+   `git remote add origin git@github.com:Soratix/SoraXIV.git` et `git push -u origin main`.
+2. Clé SSH dédiée (Git Bash) :
+   `ssh-keygen -t ed25519 -N "" -C "github-actions soraxiv" -f ~/.ssh/soraxiv-deploy`.
+3. L'autoriser sur le VPS, limitée au dossier du site par `rrsync` (le `sed` garantit qu'elle
+   arrive sur sa propre ligne) :
+
+   ```bash
+   echo "command=\"/usr/bin/rrsync /srv/www/soraxiv.soratix.fr\",restrict $(cat ~/.ssh/soraxiv-deploy.pub)" |
+     ssh vps 'sed -i -e "\$a\\" ~/.ssh/authorized_keys && cat >> ~/.ssh/authorized_keys'
+   ```
+
+4. Secrets du dépôt (Settings → Secrets and variables → Actions) : `VPS_HOST`
+   (`155.94.134.253`), `VPS_USER` (`soratix`), `VPS_KNOWN_HOSTS`
+   (`ssh-keygen -F 155.94.134.253 | grep -v '^#'`) et `VPS_SSH_KEY` (contenu de
+   `~/.ssh/soraxiv-deploy`).
