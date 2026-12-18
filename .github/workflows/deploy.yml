@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Envoi de public/ sur le VPS par rsync sur SSH. La clé SSH de la CI est limitée côté VPS par
       # rrsync au seul dossier /srv/www/soraxiv.soratix.fr : « : » désigne ce dossier.
