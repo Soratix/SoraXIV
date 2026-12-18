@@ -18,7 +18,7 @@ hébergé sur <https://soraxiv.soratix.fr>.
 public/                    ← SEUL dossier à mettre en ligne (racine du sous-domaine)
   index.html, dalamud.html, umbra.html, plugin.html, assets/
   site.json                ← nom du site, URL du repo Dalamud, liens
-  .htaccess                ← HTTPS, /repo.json → api/dalamud.php, en-têtes
+  favicon.ico, apple-touch-icon.png, site.webmanifest, assets/icon*.{svg,png}  ← icônes du site
   .htaccess, .ovhconfig    ← règles de l'ancien hébergement OVH (non utilisés sur le VPS)
   api/dalamud.php          ← repo Dalamud combiné, généré automatiquement
   api/umbra.php            ← liste automatique des widgets Umbra
@@ -28,7 +28,17 @@ public/                    ← SEUL dossier à mettre en ligne (racine du sous-d
   api/config.example.php   ← modèle pour le jeton GitHub (facultatif)
   api/cache/               ← cache généré sur le serveur (non versionné)
 dev-router.php             ← reproduit le .htaccess pour le serveur PHP local
+tools/make-icons.py        ← génère favicon.ico et les PNG à partir du dessin de l'icône
 ```
+
+### Icône
+
+Le dessin de référence est `public/assets/icon.svg` : le cristal SoraXIV sur un carré bleu nuit
+bordé d'or (repère 64 × 64). Le même dessin est reproduit dans `tools/make-icons.py`, qui produit
+`favicon.ico` (16, 32 et 48 px), `apple-touch-icon.png` (180 px, iPhone/iPad) et
+`assets/icon-192.png` / `assets/icon-512.png` (Android, via `site.webmanifest`).
+Après une modification du dessin (dans les deux fichiers) : `python tools/make-icons.py`
+(nécessite Pillow). `assets/favicon.svg`, le cristal seul, reste le logo de la barre de navigation.
 
 ## Dalamud : repo combiné, 100 % automatique
 
