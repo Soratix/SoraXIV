@@ -18,7 +18,7 @@ hébergé sur <https://soraxiv.soratix.fr>.
 public/                    ← SEUL dossier à mettre en ligne (racine du sous-domaine)
   index.html, dalamud.html, umbra.html, plugin.html, assets/
   site.json                ← nom du site, URL du repo Dalamud, liens
-  favicon.ico, apple-touch-icon.png, site.webmanifest, assets/icon*.{svg,png}  ← icônes du site
+  favicon.ico, favicon.svg, apple-touch-icon.png, site.webmanifest, assets/icon*.{svg,png}  ← icônes du site
   .htaccess, .ovhconfig    ← règles de l'ancien hébergement OVH (non utilisés sur le VPS)
   api/dalamud.php          ← repo Dalamud combiné, généré automatiquement
   api/umbra.php            ← liste automatique des widgets Umbra
@@ -38,7 +38,11 @@ bordé d'or (repère 64 × 64). Le même dessin est reproduit dans `tools/make-i
 `favicon.ico` (16, 32 et 48 px), `apple-touch-icon.png` (180 px, iPhone/iPad) et
 `assets/icon-192.png` / `assets/icon-512.png` (Android, via `site.webmanifest`).
 Après une modification du dessin (dans les deux fichiers) : `python tools/make-icons.py`
-(nécessite Pillow). `assets/favicon.svg`, le cristal seul, reste le logo de la barre de navigation.
+(nécessite Pillow), puis recopiez `public/assets/icon.svg` en `public/favicon.svg`.
+`assets/favicon.svg`, le cristal seul, reste le logo de la barre de navigation.
+
+Les icônes à la racine (`/apple-touch-icon.png`, `/favicon.svg`, `/favicon.ico`) sont celles que
+lisent les sites qui affichent l'icône de SoraXIV, comme les cartes de soratix.fr.
 
 ## Dalamud : repo combiné, 100 % automatique
 
